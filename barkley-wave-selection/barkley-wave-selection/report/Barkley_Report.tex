@@ -1,0 +1,376 @@
+% Compile twice with pdfLaTeX. The plots are in figures/.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs}
+\usepackage[font=small,labelfont=sc,labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Wave-speed selection in the Barkley model},pdfauthor={Jack Murphy}}
+\graphicspath{{figures/}}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\floatpagefraction}{.8}
+\renewcommand{\topfraction}{.82}
+\renewcommand{\textfraction}{.15}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Dnum}{D_{\mathrm{num}}}
+\newcommand{\Dpred}{D_{\mathrm{pred}}}
+
+\title{Wave-speed selection in the Barkley model}
+\author{Jack Murphy\\[3pt]
+\small Program in Applied Mathematics, University of Arizona\\
+\small Math 557A, Dynamical Systems}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+I study how the two edges of a turbulent patch select a common speed in the Barkley model. At $r=1.2$ and $\zeta=0.79$, the singular limit selects a diffusion coefficient $D_0=0.12861305$. When the centerline velocity responds at rate $\eps=0.01$, the downstream edge moves faster by $0.00736121$ at $D_0$. Computing both heteroclinic orbits gives a new crossing at $D_*=0.12616455$, a decrease of $1.9038\%$. A formal adjoint calculation predicts a decrease of $1.9433\%$ from the singular profiles alone. The error decreases approximately quadratically under successive halvings of $\eps$. I conclude by relating these isolated speeds to the motion of two intensity crossings in the periodic initial-value problem.
+\end{abstract}
+
+\section{Introduction}
+A localized puff in a pipe can maintain nearly constant length as it travels, whereas a slug expands. Comparing the velocities of the two interfaces gives a way to distinguish these behaviors in experiments, simulations and reduced models \cite{B11,B15,B16}. Let $x$ increase downstream. In a spatial snapshot, turbulence intensity rises at the upstream edge $x_L$ and falls at the downstream edge $x_R$. I call the rising interface the \emph{front} and the falling interface the \emph{back}.
+
+If the edges are sufficiently far apart to propagate approximately as isolated waves, their speeds $s_f$ and $s_b$ give a simple prediction for the width $W$,
+\begin{equation}
+ W=x_R-x_L,\qquad \dot W=\dot x_R-\dot x_L\approx s_b-s_f=:G(D,\eps).
+ \label{width}
+\end{equation}
+The sign convention matters. A positive $G$ means that the downstream edge pulls away, even if both speeds are positive and nearly equal.
+
+\paragraph{The model.}
+In the normalization of \cite{EKR}, turbulence intensity $q(x,t)$ and centerline velocity $u(x,t)$ satisfy
+\begin{equation}
+\begin{aligned}
+ q_t+(u-\zeta)q_x &= Dq_{xx}+f(q,u), & f(q,u)&=q[r+u-2-a(q-1)^2],\\
+ u_t+uu_x &=\eps g(q,u), &g(q,u)&=2-u+2q(1-u),
+\end{aligned}\label{pde}
+\end{equation}
+where $a=r+0.1$. I fix the transition parameter $r=1.2$ and the advection offset $\zeta=0.79$. Diffusion $D$ spreads turbulence along the pipe. The factor $\eps$ controls the rate at which the velocity responds to local conditions.
+
+For $1<u<2$, mixing contributes $2q(1-u)<0$ when $q>0$. A decrease in $u$ then reduces both the advection speed $u-\zeta$ and the local growth term, since $f_u=q$. Once $q$ is small, $2-u$ drives recovery toward $u=2$. The question is how much $D$ must change to keep $G=0$ when this feedback acts within each interface.
+
+Barkley already compared singular and finite-recovery interface speeds \cite[Fig.~26]{B16}. Here I hold $r$ fixed and use $D$ to follow the equal-speed pair. I first compute the crossing from the full profiles, then predict its displacement from the limiting waves alone.
+
+\section{Spatial dynamics and connecting orbits}
+For an edge of constant shape, set $\xi=x-st$, $q(x,t)=Q(\xi)$ and $u(x,t)=U(\xi)$. Substitution of $q_t=-sQ'$, $q_{xx}=Q''$ and $u_t=-sU'$ into \eqref{pde} gives the autonomous system
+\begin{equation}
+ Q'=P,\qquad DP'=(U-\zeta-s)P-f(Q,U),\qquad
+ (U-s)U'=\eps g(Q,U).
+ \label{ode}
+\end{equation}
+Primes denote spatial derivatives. I restrict the profiles to $U>s$ so the last equation determines $U'$ uniquely. In the notation of \cite{EKR}, $\mu=-\zeta-s$ varies with the speed.
+
+\subsection{Equilibria and their spatial eigenvalues}
+For $\eps>0$, an equilibrium requires $P=0$ and $f=g=0$. For $Q\geq 0$, the two nullclines are
+\[
+f=0 \iff Q=0\ \text{or}\ U=2-r+a(Q-1)^2,\qquad g=0 \iff U=1+\frac{1}{1+2Q}.
+\]
+The intersections in Figure~\ref{fig:equilibria} give the laminar state $L$, the intermediate state $M$ and the turbulent state $T$. Write $u_b=U(T)$.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.48\linewidth]{equilibria}
+\caption{Nullclines $f=0$ (solid) and $g=0$ (dashed) in the $(Q,U)$ plane at $r=1.2$. Their intersections give the equilibria $L$, $M$ and $T$.}
+\label{fig:equilibria}
+\end{figure}
+
+At an equilibrium $X_e=(Q,0,U)$, the Jacobian of \eqref{ode} is
+\begin{equation}
+ J_e=\begin{pmatrix}
+ 0&1&0\\
+ -f_Q/D&(U-\zeta-s)/D&-Q/D\\
+ 2\eps(1-U)/(U-s)&0&-\eps(1+2Q)/(U-s)
+ \end{pmatrix}.
+ \label{jac}
+\end{equation}
+At $X_e$, $g=0$ removes the term $-\eps g/(U-s)^2$ from the quotient rule. Table~\ref{spec} uses the crossing in Section~\ref{results}.
+
+\begin{table}[!htb]
+\caption{Spatial spectra at $\eps=0.01$, $D_*\approx0.126165$ and $s_*\approx0.669857$.}\label{spec}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr r@{}}
+\toprule State & $Q$ & $U$ & Spatial eigenvalues & $(\dim W^u,\dim W^s)$\\\midrule
+$L$ & 0 & 2 & $4.45901,\ -0.17776,\ -0.00752$ & $(1,2)$\\
+$M$ & 0.120272 & 1.806098 & $1.36910\pm0.53766i,\ -0.00475$ & $(2,1)$\\
+$T$ & 1.581885 & 1.240167 & $3.57414,\ -5.30991,\ -0.07854$ & $(1,2)$\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Invariant manifolds and speed selection}
+Both $L$ and $T$ are hyperbolic saddles. The stable manifold theorem gives a one-dimensional unstable manifold and a two-dimensional stable manifold at each. A front lies in $W^u(L)\cap W^s(T)$, while a back lies in $W^u(T)\cap W^s(L)$. In a two-dimensional section transverse to the flow, the departing unstable curve cuts the section in a point and the arriving stable surface cuts it in a curve. Placing the point on the curve imposes one scalar condition.
+
+I vary $s$ to satisfy this condition for each orbit, then adjust $D$ to make the speeds equal. Together they form a heteroclinic loop in one vector field. The spatial spectra alone do not establish temporal stability of these waves.
+
+\section{The singular equal-speed pair}
+When $\eps=0$, the fast system has $U'=0$ on $U>s$. A single fast orbit therefore cannot join $L$ to $T$, whose velocities differ. The singular construction of \cite{B16,EKR} resolves this by combining rapid changes in intensity with slow changes in velocity. It also supplies an explicit reference point for the numerical calculation.
+
+\subsection{Fast interfaces at fixed velocity}
+Freeze $U=v$ and define
+\[
+ q_\pm(v)=1\pm\sqrt{\frac{r+v-2}{a}},\qquad H=q_+(v),\qquad m=q_-(v).
+\]
+At the two departure velocities considered here, $0<m<H$. Factoring the cubic reduces the profile equation to
+\begin{equation}
+ DQ''-(v-\zeta-s)Q'+aQ(H-Q)(Q-m)=0. \label{layer}
+\end{equation}
+For a rising jump take $\eta=1$ and for a falling jump take $\eta=-1$. The ansatz $Q'=\eta kQ(H-Q)$ implies $Q''=k^2Q(H-Q)(H-2Q)$. Dividing \eqref{layer} by $Q(H-Q)$ in the interior gives
+\[
+ Dk^2(H-2Q)-\eta k(v-\zeta-s)+a(Q-m)=0.
+\]
+The coefficient of $Q$ vanishes for $k=\sqrt{a/(2D)}$. The remaining constant determines $s$. Centering the wave at $Q_0(0)=H/2$ gives
+\begin{equation}
+ Q_0(\xi)=\frac{H}{1+\exp(-\eta kH\xi)},\qquad
+ s=v-\zeta-\eta c(v,D),\qquad c(v,D)=\sqrt{\frac{Da}{2}}\,(H-2m).
+ \label{logistic}
+\end{equation}
+
+\subsection{Slow motion between jumps}
+With $z=\eps\xi$, the limiting slow equations are $P=0$, $f(Q,U)=0$ and $(U-s)U_z=g(Q,U)$. On $Q=q_+(U)$, the function $g(q_+(U),U)$ vanishes at $u_b$ and is strictly decreasing for $u_b<U\leq 2$. Thus $U$ decreases along this branch. On $Q=0$, $g=2-U>0$ for $U<2$, so the velocity recovers toward $2$.
+
+The front first rises at $v=2$ to $Q=q_+(2)\approx1.961$ and then drifts along the upper branch toward $T$. The back falls at $v=u_b\approx1.240167$ to $Q=0$ and returns slowly toward $L$. Each orbit has a fast jump and a slow tail. Only the jumps enter the leading speed laws,
+\begin{equation}
+ s_f^0(D)=2-\zeta-c(2,D),\qquad s_b^0(D)=u_b-\zeta+c(u_b,D).
+ \label{laws}
+\end{equation}
+
+\subsection{A unique crossing in the singular limit}
+Write $A(v)=q_+(v)-2q_-(v)$. Both $A(2)$ and $A(u_b)$ are positive, so $s_f^0$ decreases and $s_b^0$ increases with $D$. Solving $s_f^0=s_b^0$ gives the unique positive crossing
+\begin{equation}
+ D_0=\frac{2}{a}\left(\frac{2-u_b}{A(2)+A(u_b)}\right)^2
+ \approx0.12861305,\qquad s_0\approx0.66576108 .
+ \label{crossing}
+\end{equation}
+This is the parameter pair used in the earlier shooting study \cite{MW}. The offset $\zeta$ cancels in the equality of the two speeds, although it still changes their common value.
+
+\section{Numerical computation of the traveling waves}
+Engel, Kuehn and de Rijk \cite[Theorem 2.2]{EKR} prove persistence of a simple heteroclinic loop for sufficiently small positive $\eps$ under their hypotheses, including a nonzero Melnikov quantity. The selected parameters converge to the singular pair as $\eps\to0$. My question is quantitative. At $\eps=0.01$, where do the two speed branches intersect?
+
+\subsection{Boundary conditions from invariant manifolds}
+In earlier work with Qiu-Dong Wang \cite{MW}, I studied the orbit by shooting from a neighborhood of an equilibrium. Table~\ref{spec} illustrates the difficulty. A small component in the unstable direction near $L$ grows like $e^{4.459\xi}$ while another component decays only as $e^{-0.00752\xi}$. A forward integration can miss the stable manifold long before the slow component has decayed.
+
+I instead solve a two-point boundary-value problem for each orientation. Let $A$ and $B$ denote departure and arrival equilibria. On $[-\ell,R]$ the endpoints satisfy the linearized conditions
+\begin{equation}
+ X(-\ell)-A\in\operatorname{span}\{v_A^u\},\qquad
+ (w_B^u)^{\mathsf T}\big(X(R)-B\big)=0, \label{bc}
+\end{equation}
+where $v_A^u$ is the unstable right eigenvector of $J_A$ and $w_B^u$ is the unstable left eigenvector of $J_B$. The latter annihilates the stable plane. These give two scalar conditions at departure and one at arrival. A fourth condition, $Q(0)=q_+(U(A))/2$, fixes translation for the three first-order equations and the unknown speed.
+
+\subsection{Collocation and root finding}
+I split the interval at zero, enforce continuity of all three fields there and initialize each side with the logistic layer and an exponential approximation to the slow tail. For $t\in[0,1]$ the two maps $\xi=-\ell t$ and $\xi=5[(1+R/5)^t-1]$ place many points near the jump while retaining the long right tail. I use adaptive collocation in SciPy's \texttt{solve\_bvp}, recomputing the endpoint eigenspaces as $s$ changes. For each trial $D$, I solve both profiles independently. Brent's method then finds a zero of $G$ on $[0.117,0.143]$.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.96\linewidth]{profiles}
+\caption{The front (solid) and back (dashed) at $\eps=0.01$ and the selected pair $(D_*,s_*)$. Arrows in panel (a) follow increasing $\xi$ along two distinct orbits. In panel (b) the jumps are centered separately at zero. The back approaches $U=2$ much more slowly than the front approaches $u_b$.}
+\label{fig:profiles}
+\end{figure}
+As Figure~\ref{fig:profiles} illustrates, the back has a long recovery tail. The decay length $(2-s_*)/\eps\approx133$ at $L$ motivates the choice $R\propto 1/\eps$.
+
+\subsection{The equal-speed pair at finite recovery}\label{results}
+At the singular diffusion $D_0$, the two boundary-value problems with $\eps=0.01$ gave
+\[
+ s_f=0.66465704,\qquad
+ s_b=0.67201825,\qquad
+ G(D_0,0.01)=0.00736121.
+\]
+Relative to $s_0$, the front slows by $0.00110404$ and the back accelerates by $0.00625717$. Thus the downstream edge accounts for about $85\%$ of the gap. Both interfaces continue to move downstream.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.955\linewidth]{branches}
+\caption{Wave speeds and their difference. Dashed curves and open circles show the singular limit. Solid curves and filled circles show $\eps=0.01$. The vertical segment in panel (b) gives the gap at $D_0$.}
+\label{fig:branches}
+\end{figure}
+
+The front and back respond oppositely to diffusion over this interval. Moving left in Figure~\ref{fig:branches}(a) increases the front speed and decreases the back speed. At their intersection I obtain
+\begin{equation}
+ D_*=0.12616455,\qquad s_*=0.66985716,\qquad
+ \frac{D_0-D_*}{D_0}\approx1.9038\% . \label{finite}
+\end{equation}
+At the new crossing the front has gained $0.005200$ and the back has lost $0.002161$ relative to their speeds at $D_0$ and $\eps=0.01$. This brings both speeds above the singular value $s_0$.
+
+\newpage
+\subsection{Numerical accuracy}
+I repeated the root search on a longer interval with more nodes and a tighter tolerance. Table~\ref{refinement} reports the largest Euclidean endpoint error across both waves.
+
+\begin{table}[!htb]
+\caption{Refinement of the common-speed calculation at $\eps=0.01$.}\label{refinement}
+\small\centering
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule & Baseline & Refined\\\midrule
+Interval in $\xi$ & $[-8,1800]$ & $[-11,2600]$\\
+Initial nodes per half & 180 & 260\\
+Relative residual tolerance & $2\times10^{-7}$ & $2\times10^{-8}$\\
+Selected $D_*$ & 0.126164553582 & 0.126164553592\\
+Common $s_*$ & 0.669857161253 & 0.669857161248\\
+Largest endpoint distance & $5.70\times10^{-7}$ & $1.39\times10^{-9}$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The change in $D_*$ was about $10^{-11}$. The maximum scaled interval RMS residual was $2.0\times10^{-8}$, and the minimum sampled $U-s$ was $0.5703$ on the refined mesh. These checks support numerical convergence without certifying existence at $\eps=0.01$.
+
+\section{First-order perturbation analysis}
+The numerical crossing tells us how far to adjust $D$. To explain the direction and size of the shift, I computed the response of each interface while holding $D=D_0$ fixed. This calculation uses the explicit waves in \eqref{logistic} and does not fit any coefficients to the finite-$\eps$ solutions.
+
+\subsection{Velocity variation within a jump}
+For either departure velocity $v$, write the formal inner expansion
+\begin{equation}
+ U=v+\eps V+\cdots,\qquad Q=Q_0+\eps Q_1+\cdots,\qquad
+ s=s_0+\eps\sigma+\cdots .
+ \label{expansion}
+\end{equation}
+The incoming equilibrium fixes $V(-\infty)=0$. The velocity equation at first order gives
+\begin{equation}
+ (v-s_0)V'=g(Q_0,v)=
+ \begin{cases}
+ -2Q_0, & v=2 \quad\text{(front)},\\
+ 2(u_b-1)(H-Q_0), & v=u_b \quad\text{(back)} .
+ \end{cases} \label{innerU}
+\end{equation}
+The back expression uses $g(H,u_b)=0$. The velocity starts to decrease inside the rising jump and to increase inside the falling jump. Moreover, $u_b-s_0\approx0.5744$ is considerably smaller than $2-s_0\approx1.3342$, so the two sources are weighted differently.
+
+Set $K=kH$ and $Q_{\rm out}=Q_0(+\infty)$, the outgoing value of the \emph{fast} layer. Both source terms in \eqref{innerU} are proportional to $(1+e^{-K\xi})^{-1}$. Direct integration gives
+\begin{equation}
+ V(\xi)=\frac{g(Q_{\rm out},v)}{K(v-s_0)}
+ \log\!\left(1+e^{K\xi}\right).
+ \label{velocity}
+\end{equation}
+
+\subsection{Projection onto the adjoint mode}
+Put $b=v-\zeta-s_0$ and define $\mathcal L=D_0\partial_\xi^2-b\partial_\xi+f_Q(Q_0,v)$. Substituting \eqref{expansion} into the intensity equation and using $f_U(Q_0,v)=Q_0$ gives
+\begin{equation}
+ \mathcal L Q_1=(V-\sigma)Q_0'-Q_0 V .\label{linear}
+\end{equation}
+Differentiating \eqref{layer} in $\xi$ yields $\mathcal L Q_0'=0$. This neutral mode translates the interface without changing its speed. The adjoint reverses the sign of the first derivative, and direct substitution gives $\mathcal L^*\psi=0$ for $\psi=e^{-b\xi/D_0}Q_0'$.
+
+Multiplying \eqref{linear} by $\psi$ and integrating by parts formally eliminates $Q_1$. The remaining solvability condition selects the speed correction,
+\begin{equation}
+ \displaystyle
+ \sigma=\frac{\int_{\R}\psi(\xi)\,[Q_0'(\xi)-Q_0(\xi)]\,V(\xi)\dd\xi}
+ {\int_{\R}\psi(\xi)\,Q_0'(\xi)\dd\xi}. \label{sigma}
+\end{equation}
+The denominator is positive because its integrand is $e^{-b\xi/D_0}(Q_0')^2$. The numerator includes the change in advection through $Q_0'V$ and the change in local growth through $-Q_0V$. Both effects enter the speed response.
+
+There is a limitation to this argument. Equation~\eqref{velocity} grows linearly as $\xi\to+\infty$. The adjoint decays rapidly enough for the integrals to converge, but the inner expansion loses uniformity as $\xi$ approaches $1/\eps$. A proof would have to match the outgoing correction to the slow tail and control the remainder in the full connection problem.
+
+\subsection{First-order speed corrections}
+I evaluated \eqref{sigma} by adaptive quadrature in the variable $h=K\xi$ on $[-80,80]$, using absolute and relative tolerances of $10^{-12}$. The two coefficients are
+\[
+ \sigma_f=-0.11106325,\qquad \sigma_b=0.62721640.
+\]
+The predicted gap at fixed diffusion is therefore $G(D_0,\eps)\approx0.73827965\,\eps$. At $\eps=0.01$ this gives $0.00738280$, within $0.3\%$ of the computed $0.00736121$. This calculation recovers the signs of both individual speed changes as well as the larger response of the back.
+
+\subsection{The tangent to the equal-speed curve}
+By \eqref{laws}, the singular gap is $G(D,0)=u_b-2+c(2,D)+c(u_b,D)$. Both $c$ terms scale as $\sqrt D$, and their sum equals $2-u_b$ at the crossing. Hence
+\begin{equation}
+ G_D(D_0,0)=\frac{2-u_b}{2D_0}\approx 2.95395001>0. \label{slope}
+\end{equation}
+A positive gap at $D_0$ therefore requires a decrease in $D$ to restore equality. Write $D_*(\eps)=D_0+\eps D_1+\cdots$ and $s_*(\eps)=s_0+\eps s_1+\cdots$. Expanding $G(D_*(\eps),\eps)=0$ formally to first order gives
+\begin{equation}
+ D_1=-\frac{\sigma_b-\sigma_f}{G_D(D_0,0)}\approx-0.24992964,\qquad
+ s_1=\sigma_f+(s_f^0)'(D_0)D_1\approx0.41773783 .
+ \label{d1}
+\end{equation}
+For $\eps=0.01$, the linear prediction $\Dpred=D_0+\eps D_1$ gives $0.12611375$. The predicted decrease of $1.9433\%$ exceeds the computed $1.9038\%$ by $0.0395$ percentage points. The common speed prediction $0.66993846$ likewise lies close to $0.66985716$.
+
+The relative contributions are especially clear on the front. From \eqref{laws}, $(s_f^0)'(D_0)\approx-2.116$. The change in diffusion contributes about $+0.529$ to $s_1$, outweighing the direct velocity correction of $-0.111$. This explains why the front slows at fixed diffusion but moves faster along the equal-speed curve.
+
+\subsection{Numerical error in the first-order approximation}
+For each recovery rate I repeated the two profile solves and scalar root search using the baseline mesh with $R=18/\eps$. Let $\Dnum$ be the computed crossing and $E(\eps)=|\Dpred-\Dnum|$. The observed order for each halving is $p=\log_2[E(\eps)/E(\eps/2)]$.
+
+\begin{table}[!htb]
+\caption{Computed crossings and error in the first-order diffusion prediction. Orders compare each row with the preceding row, using unrounded values.}\label{order}
+\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\eps$ & $\Dnum$ & $s_{\rm num}$ & $E(\eps)$ & $E(\eps)/\eps^2$ & $p$\\\midrule
+0.01000 & 0.12616455 & 0.66985716 & $5.0803\times10^{-5}$ & 0.5080 & ---\\
+0.00500 & 0.12737623 & 0.66782924 & $1.2835\times10^{-5}$ & 0.5134 & 1.985\\
+0.00250 & 0.12799145 & 0.66680027 & $3.2256\times10^{-6}$ & 0.5161 & 1.992\\
+0.00125 & 0.12830144 & 0.66628196 & $8.0854\times10^{-7}$ & 0.5175 & 1.996\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Each halving reduces the diffusion error by nearly four. The scaled error $E/\eps^2$ stays near $0.51$, consistent with a quadratic remainder over this range. The signed ratios $(\Dnum-D_0)/\eps$ also approach the independently predicted $D_1$, changing from $-0.24485$ to $-0.24928$. This tests the parameter expansion separately from the solver refinement in Table~\ref{refinement}.
+
+\section{Implications for finite turbulent patches}
+A heteroclinic loop consists of two separate waves, each with infinite tails. A steadily translating patch of finite length with laminar fluid at both ends would instead require a single homoclinic orbit from $L$ back to $L$. Consequently, the crossing selects a common propagation speed without selecting a puff length.
+
+To illustrate the distinction, I evolved \eqref{pde} at $D_0$ and $\eps=0.01$ on a periodic grid of length $220$. I set $u(x,0)=2$ and sampled the intensity at the grid points using
+\[
+ q(x,0)=0.8\left[\tanh\!\left(\frac{x-15}{1.3}\right)
+                 -\tanh\!\left(\frac{x-42}{1.3}\right)\right].
+\]
+The calculation used 2,200 cells, limited linear reconstruction, a local Lax--Friedrichs flux for the velocity, centered diffusion and two-stage Runge--Kutta time stepping.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.94\linewidth]{patch}
+\caption{Intensity $q$ (solid) and velocity $u$ (dashed). The dotted lines mark $(x,t)=(60,34)$. The downstream edge reaches the probe first, reversing the order seen in the spatial profile.}
+\label{fig:patch}
+\end{figure}
+
+At the probe, intensity rises rapidly while velocity responds more gradually. A sustained speed gap of $0.00736121$ would add about $0.74$ units of width in 100 time units. The transient in Figure~\ref{fig:patch} starts with uniform velocity and cannot by itself verify this prediction.
+
+\section{Local well-posedness and the motion of a finite patch}\label{future}
+Can the speed difference in \eqref{width} predict the evolution of two interfaces in a single solution? My companion manuscript \cite{LWP} studies the initial-value problem on $\mathbb T_\ell=\R/(\ell\mathbb Z)$. For arbitrary periodic $H^2$ data in both fields, the draft gives a local existence and uniqueness argument in the class
+\begin{equation}
+ (q,u)\in C([0,T];H^2\times H^2),\qquad q\in L^2(0,T;H^3).
+ \label{regularity}
+\end{equation}
+Here $H^k=H^k(\mathbb T_\ell)$. The Fourier--Galerkin energy estimate gives an extra derivative for $q$ through diffusion. The velocity lacks this gain. To avoid differentiating the velocity difference equation beyond the available regularity, I estimate differences in $H^1$ and recover continuous dependence in \eqref{regularity} by smoothing the initial data \cite[Theorem~1]{LWP}.
+
+Since $H^2$ embeds into $C^1$ in one dimension, initially transverse crossings persist locally. To evaluate $q_{xx}$ at a crossing, I take $H^3$ data in both fields. Persistence of this regularity gives continuous $q_{xx}$ and $q_t$ \cite[Lemma~9]{LWP}.
+
+\paragraph{An error bound for the width law.}
+For a fixed intensity $\theta$, let $x_L<x_R<x_L+\ell$ denote a rising and a falling crossing. While $q_x\ne0$ at both crossings, the implicit function theorem gives differentiable paths. Differentiating $q(x_j(t),t)=\theta$ and using \eqref{pde} yields
+\begin{equation}
+ \dot x_j=-\frac{q_t}{q_x}
+ =u-\zeta-\frac{Dq_{xx}+f(q,u)}{q_x}
+ \qquad\text{at }(x_j(t),t),\quad j=L,R.
+ \label{edge}
+\end{equation}
+Set $s_L=s_f$ and $s_R=s_b$. The quantity
+\[
+ \mathcal R_j(t)=\big[Dq_{xx}+f(q,u)-(u-\zeta-s_j)q_x\big]_{x=x_j(t)}
+\]
+vanishes for an exact traveling wave of speed $s_j$ by \eqref{ode}. For an evolving patch, \eqref{edge} gives $\dot x_j-s_j=-\mathcal R_j/q_x$. Thus if $|q_x(x_j(t),t)|\geq \sigma>0$ at both edges, the approximation in \eqref{width} has the explicit error bound \cite[Proposition~2]{LWP}
+\begin{equation}
+ \left|\dot W-G(D,\eps)\right|
+ \leq \frac{|\mathcal R_L(t)|+|\mathcal R_R(t)|}{\sigma}.
+ \label{widthbound}
+\end{equation}
+At $D_0$ and $\eps=0.01$, a right-hand side smaller than the positive speed gap, approximately $0.00736$, would guarantee expansion. At $D_*$ the isolated speeds cancel, so the two residuals determine any remaining change in width.
+
+\paragraph{Further work.}
+I plan to join the profiles smoothly and vary the lengths of both plateaus, since the waves can interact through either side of the periodic domain. The goal is to prove that $\dot W$ approaches $G$ on a common time interval as both lengths grow. The local lifespan estimate depends on $\ell$ and the full $H^2$ norm, which increases even when a constant nonzero plateau is extended. An energy estimate for the deviation from the joined profiles may avoid this dependence.
+
+The companion manuscript also studies how compression can limit the comparison. Along $\dot X=u(X,t)$ the slope $w=u_x(X,t)$ satisfies
+\[
+ \dot w=-w^2-\eps(1+2q)w+2\eps(1-u)q_x .
+\]
+For $q_0\geq0$ and $1\leq u_0\leq2$, the draft bounds $q_x$ independently of the initial velocity gradient and proposes a breakdown criterion for strong compression \cite[Theorem~2]{LWP}. This raises a separate question for the paired waves. Can one control compression over the same interval on which the two intensity crossings remain transverse?
+
+\paragraph{Conclusion.}
+At $\eps=0.01$, the $1.90\%$ decrease in diffusion restores equal speeds for the isolated waves, close to the $1.94\%$ predicted by the first-order calculation. The most direct PDE test is to compare patches of the same initial width prepared from the profiles at $D_0$ and $D_*$. As the separation increases, the predicted width rates are $0.00736121$ and zero, respectively. Measuring the two terms in \eqref{widthbound} at several intensity levels would show how accurately the isolated waves describe each finite patch.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{B11} D. Barkley. \href{https://doi.org/10.1103/PhysRevE.84.016309}{Simplifying the complexity of pipe flow}. \emph{Phys. Rev. E} \textbf{84}, 016309 (2011).
+\bibitem{B15} D. Barkley, B. Song, V. Mukund, G. Lemoult, M. Avila and B. Hof. \href{https://doi.org/10.1038/nature15701}{The rise of fully turbulent flow}. \emph{Nature} \textbf{526}, 550--553 (2015).
+\bibitem{B16} D. Barkley. \href{https://doi.org/10.1017/jfm.2016.465}{Theoretical perspective on the route to turbulence in a pipe}. \emph{J. Fluid Mech.} \textbf{803}, P1 (2016).
+\bibitem{EKR} M. Engel, C. Kuehn and B. de Rijk. \href{https://doi.org/10.1088/1361-6544/ac9504}{A traveling wave bifurcation analysis of turbulent pipe flow}. \emph{Nonlinearity} \textbf{35}, 5903--5937 (2022).
+\bibitem{MW} J. Murphy and Q.-D. Wang. \emph{The Dynamical Structure of the Barkley Model for Transitional Pipe Flow}. Unpublished project report, July 2026.
+\bibitem{LWP} J. Murphy. \emph{Local well-posedness and gradient breakdown in the periodic Barkley model}. Manuscript in preparation, University of Arizona, December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

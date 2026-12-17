@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying report when using this computation."
+title: "Wave-speed selection in the Barkley model"
+type: software
+authors:
+  - family-names: Murphy
+    given-names: Jack
+    affiliation: University of Arizona
+keywords:
+  - traveling waves
+  - pipe flow
+  - dynamical systems
+  - singular perturbation
+preferred-citation:
+  type: report
+  title: "Wave-speed selection in the Barkley model"
+  authors:
+    - family-names: Murphy
+      given-names: Jack
+  institution:
+    name: University of Arizona
+  year: 2026
+  month: 12
